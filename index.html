@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ARCHIVE</title>
+<style>
+    body {
+        background: black;
+        color: #888;
+        font-family: monospace;
+        text-align: center;
+        padding-top: 100px;
+        overflow: hidden;
+    }
+
+    .morse {
+        font-size: 18px;
+        letter-spacing: 3px;
+        animation: flicker 0.15s infinite;
+    }
+
+    @keyframes flicker {
+        0% { opacity: 1; }
+        50% { opacity: 0.2; }
+        100% { opacity: 1; }
+    }
+
+    .flash {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: white;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .link {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        font-size: 10px;
+        opacity: 0.2;
+    }
+
+    a {
+        color: #444;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+
+<div class="morse">
+-.- ----. / .. ... / -. --- - / -.. . .- -..
+</div>
+
+<br><br>
+
+<div class="morse">
+.. / .- -- / -. --- - / .--. -... -... ...-
+</div>
+
+<br><br>
+
+<div class="morse">
+-- -.-- / -. .- -- . / .. ... / --. --- .-. .. ----. ----. .-.. .-
+</div>
+
+<br><br>
+
+<div class="morse">
+-.-- --- ..- / .- .-. . / .-- .-. --- -. --.
+</div>
+
+<br><br>
+
+<div class="morse">
+.-.. --- --- -.- / .- --. .- .. -.
+</div>
+
+<br><br>
+
+<div class="morse">
+-.. --- -. .----. - / .-.. --- --- -.- / .- .-- .- -.--
+</div>
+
+<div class="link">
+    <a href="https://www.youtube.com/@thegori99a" target="_blank">
+        ............................
+    </a>
+</div>
+
+<script>
+    // random flash (jumpscare vibe)
+    function flashScreen() {
+        const flash = document.getElementById("flash");
+        flash.style.opacity = 0.8;
+        setTimeout(() => {
+            flash.style.opacity = 0;
+        }, 50);
+    }
+
+    setInterval(() => {
+        if (Math.random() > 0.7) {
+            flashScreen();
+        }
+    }, 800);
+
+    // losowe glitchowanie (znikanie tekstu)
+    setInterval(() => {
+        document.body.style.opacity = Math.random() > 0.9 ? 0 : 1;
+    }, 100);
+</script>
+
+</body>
+</html>
